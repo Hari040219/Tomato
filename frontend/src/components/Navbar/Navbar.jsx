@@ -1,16 +1,21 @@
 import React from 'react'
 import './Navbar.css'
 import { assets } from '../../assets/assets'
+import { useState } from 'react'
 
 export const Navbar = () => {
+
+
+    const [menu, setMenu] = useState("home");
+
   return (
     <div className='navbar'>
         <img src={assets.logo} alt="RationRush" />
         <ul className='navbar-menu'>
-            <li>Home</li>
-            <li>Menu</li>
-            <li>Mobile-App</li>
-            <li>Contatc us</li>
+            <li onClick={()=>setMenu("home")}  className={menu==="home"?"active":""}>Home</li>
+            <li onClick={()=>setMenu("menu")} className={menu==="menu"?"active":''}>Menu</li>
+            <li onClick={()=>setMenu("mobile-app")} className={menu==="mobile-app"?"active":''}>Mobile-App</li>
+            <li  onClick={()=>setMenu("contact-us")} className={menu==="contact-us"?"active":""}>Contatc us</li>
         </ul>
         <div className="navbar-right">
             <img src={assets.search_icon} alt="search" />
