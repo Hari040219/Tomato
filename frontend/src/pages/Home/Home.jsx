@@ -4,6 +4,7 @@ import { Header } from '../../components/Header/Header'
 import { ExploreMenu } from '../../components/ExploreMenu/ExploreMenu'
 import { useState } from 'react'
 import FoodDisplay from '../../components/FoodDiplay/FoodDisplay'
+import { AppDownload } from '../../components/AppDownload/AppDownload'
 
 
 export const Home = () => {
@@ -16,6 +17,7 @@ export const Home = () => {
        <Header/>
        <ExploreMenu category={category} setCategory={setCategory}/>
        <FoodDisplay category={category} />
+       <AppDownload/>
     </div>
   )
 }

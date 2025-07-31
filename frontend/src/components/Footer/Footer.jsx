@@ -29,7 +29,7 @@ export const Footer = () => {
         <div className="footer-content-right">
             <h2>GET IN TOUCH</h2>
             <ul>
-                <li>9483294834</li>
+                <li>9450696983</li>
                 <li>nkn@gmail.com</li>
             </ul>
         </div>

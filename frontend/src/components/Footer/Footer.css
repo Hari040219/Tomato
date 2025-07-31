@@ -79,3 +79,20 @@
 }
 
 
+@media (max-width: 768px) {
+  .footer-contenet {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-content-left,
+  .footer-content-center,
+  .footer-content-right {
+    min-width: 100%;
+  }
+
+  .footer-social-icons img {
+    margin-right: 15px;
+  }
+}
