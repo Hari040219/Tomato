@@ -1,0 +1,60 @@
+.place-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 3rem;
+  background: #0f1115;
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif;
+}
+
+.place-order-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.place-order-right {
+  flex: 1;
+  background: url('/images/checkout.svg') no-repeat center center;
+  background-size: contain;
+  min-height: 400px;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #00f6ff;
+}
+
+input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #1b1f25;
+  color: #fff;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+input:focus {
+  outline: 2px solid #00f6ff;
+  background: #23272f;
+}
+
+.multi-fields {
+  display: flex;
+  gap: 1rem;
+}
+
+.multi-fields input {
+  flex: 1;
+}

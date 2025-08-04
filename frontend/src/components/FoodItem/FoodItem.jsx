@@ -1,47 +1,83 @@
 import React, { useContext } from 'react'
 import './FoodItem.css'
 import { assets } from '../../assets/assets'
-import { StoreContext } from '../../context/StoreContext';
+import { StoreContext } from '../../context/StoreContext'
 
+const FoodItem = ({ id, name, price, description, image }) => {
+  const { cartItems = {}, addToCart, removeFromCart, url } = useContext(StoreContext)
+  
+  // Safely get item count from cart
+  const itemCount = cartItems[id] || 0
 
-export const FoodItem = ({ id, name, price, description, image }) => {
+  // Handle missing image with a fallback
+  const imageUrl = image 
+    ? `${url}/images/${image}` 
+    : assets.placeholder_food
 
-     
-     const{cartItems,addToCart,removeFromCart} = useContext(StoreContext);
+  const handleAddToCart = () => {
+    console.log('Adding item:', id) // Debug log
+    addToCart(id)
+  }
+
+  const handleRemoveFromCart = (e) => {
+    e.stopPropagation() // Prevent event bubbling
+    console.log('Removing item:', id) // Debug log
+    removeFromCart(id)
+  }
 
   return (
     <div className='food-item'>
       <div className="food-item-img-container">
-        <img className="food-item-image" src={image} alt={name} />
-
-        { !cartItems[id]
-          
-          ?<img  className="add" onClick={()=>addToCart(id)} src={assets.add_icon_white} alt="" />
-          :<div className='food-item-counter'>
-
-            <img onClick={()=>removeFromCart(id)} src={assets.remove_icon_red} alt="" />
-            <p>{cartItems[id]}</p>
-            <img onClick={()=>addToCart(id)} src={assets.add_icon_white} alt="" />
-
+        <img 
+          className="food-item-image" 
+          src={imageUrl} 
+          alt={name} 
+          onError={(e) => {
+            e.target.src = assets.placeholder_food
+          }}
+        />
+        
+        {/* Add to cart section */}
+        {!itemCount ? (
+          <img 
+            className="add" 
+            onClick={handleAddToCart}
+            src={assets.add_icon_white} 
+            alt="Add to cart" 
+          />
+        ) : (
+          <div className='food-item-counter'>
+            <img 
+              onClick={handleRemoveFromCart}
+              src={assets.remove_icon_red} 
+              alt="Remove item" 
+            />
+            <p>{itemCount}</p>
+            <img 
+              onClick={handleAddToCart}
+              src={assets.add_icon_white} 
+              alt="Add more" 
+            />
           </div>
-        }
-
-
+        )}
       </div>
 
       <div className="food-item-info">
         <div className="food-item-name-rating">
-          <p>{name}</p>
-          <img src={assets.rating_starts} alt="rating" />
+          <p>{name || "No name available"}</p>
+          <img src={assets.rating_starts} alt="Rating" />
         </div>
-
         
-        <p className="food-item-description">{description}</p>
-
-        <p className="food-item-price">${price}</p>
+        <p className="food-item-description">
+          {description || "No description available"}
+        </p>
+        
+        <p className="food-item-price">
+          ${price ? price.toFixed(2) : "0.00"}
+        </p>
       </div>
     </div>
   )
 }
 
-export default FoodItem;
+export default FoodItem

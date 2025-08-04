@@ -1,0 +1,140 @@
+.add {
+  width: 70%;
+  margin-left: 5vw;
+  margin-top: 50px;
+  color: #6d6d6d;
+  font-size: 16px;
+}
+
+.add form {
+  gap: 20px;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-img-upload {
+  gap: 10px;
+}
+
+.add-img-upload img {
+  width: 120px;
+  cursor: pointer;
+}
+
+.add-img-upload input {
+  display: none;
+}
+
+.add-product-name input,
+.add-price input {
+  max-width: 300px;
+  padding: 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.add-product-description textarea {
+  width: 100%;
+  max-width: 500px;
+  padding: 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.add-category-price {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-category-price select {
+  max-width: 120px;
+  padding: 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.add-price {
+  gap: 10px;
+}
+
+.add-button {
+  max-width: 120px;
+  border: none;
+  padding: 10px 30px;
+  background-color: #ff6347;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.add-button:hover {
+  background-color: #ff4500;
+}
+
+/* Form section spacing */
+.add-product-name,
+.add-product-description,
+.add-category-price,
+.add-price {
+  gap: 10px;
+}
+
+/* Label styling */
+.add p {
+  margin: 0 0 5px 0;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Focus states for better UX */
+.add-product-name input:focus,
+.add-price input:focus,
+.add-product-description textarea:focus,
+.add-category-price select:focus {
+  outline: none;
+  border-color: #ff6347;
+  box-shadow: 0 0 0 2px rgba(255, 99, 71, 0.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .add {
+    width: 90%;
+    margin-left: 5%;
+    margin-top: 30px;
+  }
+  
+  .add-product-name input,
+  .add-price input,
+  .add-product-description textarea {
+    max-width: 100%;
+  }
+  
+  .add-category-price select {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  form {
+    padding: 20px;
+  }
+
+  .add-img-upload img {
+    width: 100px;
+    height: 100px;
+  }
+}
